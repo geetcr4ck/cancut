@@ -275,7 +275,7 @@ impl App {
             let sub_unavail = self.t(S::SubscriptionUnavailable);
             ui.checkbox(&mut self.agent_ui.consent.frames, small_frames).on_hover_text(frames_hover).on_disabled_hover_text(sub_unavail);
         });
-        ui.label(RichText::new(self.tf1(S::WithoutConsentNote, cl.provider.receiver())).color(c.dim).small());
+        ui.label(RichText::new(self.tf1(S::WithoutConsentNote, cl.receiver())).color(c.dim).small());
         let u = estimate(&self.p, &self.lib, &self.agent_ui.idea, self.agent_ui.consent);
         ui.label(RichText::new(self.tf1(S::Estimate, cl.cost_text(u))).color(c.dim));
         if self.p.media.is_empty() {

@@ -252,7 +252,7 @@ impl App {
         modal(ctx, "izin-terjemah").show(ctx, |ui| {
             super::theme::fit(ui, 420.0);
             ui.heading(self.t(S::AllowSend));
-            ui.label(self.tf3(S::SendPermission, subs.len(), cl.provider.receiver(), self.translate_to.clone()));
+            ui.label(self.tf3(S::SendPermission, subs.len(), cl.receiver(), self.translate_to.clone()));
             ui.label(self.t(S::NothingElseSent));
             ui.add_space(6.0);
             ui.horizontal(|ui| {
