@@ -119,7 +119,7 @@ impl App {
             ui.horizontal(|ui| {
                 ui.add(egui::TextEdit::singleline(&mut self.agent_ui.key).password(true).desired_width(ui.available_width() - 90.0));
                 if ui.add_enabled(!self.agent_ui.key.trim().is_empty(), egui::Button::new(self.t(S::SaveKey))).clicked() {
-                    match secrets::save(p.id(), &self.agent_ui.key) {
+                    match self.client().save_key(&self.agent_ui.key) {
                         Ok(()) => {
                             self.agent_ui.has_key = true;
                             self.agent_ui.key.clear();
